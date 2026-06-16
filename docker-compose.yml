@@ -1,0 +1,42 @@
+services:
+  rk3588-dev:
+    build:
+      context: ./build
+      args:
+        USERNAME: ${MY_NAME:-hilbert}
+        PASSWORD: ${MY_PWD:-1}
+        TZ: Asia/Shanghai
+
+    image: rk3588-dev:${MY_IMAGE_VERSION:-1.1}
+
+    container_name: rk3588-dev
+
+    privileged: true
+
+    restart: unless-stopped
+
+    ports:
+      - "${MY_PORT:-8022}:22"
+
+    volumes:
+      - ./user_home:/home/hilbert
+      - /work/workspace:/work/project
+
+      - /dev:/dev
+      - /sys:/sys
+      - /run/udev:/run/udev
+
+      - /etc/localtime:/etc/localtime:ro
+
+    environment:
+      - DISPLAY=${DISPLAY}
+
+    tty: true
+    stdin_open: true
+
+    networks:
+      - developer
+
+networks:
+  developer:
+    driver: bridge
